@@ -16,6 +16,33 @@ Every link below works now because `main` is pushed. The base address is:
 
 ---
 
+## Where to find things, and how to get the mock-ups into Figma
+
+**This guide**
+- On your computer: `C:\Users\THISPC\Desktop\echo-ai\project-docs\KANEO-GUIDE.md`
+- On GitHub: https://github.com/frankenstein-denied/echo-Ai/blob/main/project-docs/KANEO-GUIDE.md
+
+**The mock-ups.** There is no Figma file yet: the screens are **SVG files that you import into Figma**.
+
+| Folder in `project-docs` | What's inside | Ticket |
+|---|---|---|
+| `04-wireframes` | 9 wireframe screens and the user flow | 1.06 |
+| `11-hifi` | 12 high-fidelity screens and the user flow | 2.09 |
+
+Each folder also has a `previews` folder with PNG pictures, if you only want to look.
+
+**To get them into Figma:**
+1. Go to figma.com and create a new **Design file**.
+2. In File Explorer, open `project-docs\11-hifi` and select all the `.svg` files (click one, then hold Ctrl and click the others).
+3. Drag them onto the empty Figma canvas. Each screen arrives with editable text.
+4. Do the same with `04-wireframes`, ideally on a second page so the two sets stay apart.
+5. Click **Share**, set it to "Anyone with the link can view", and copy the link into Kaneo for 1.06 and 2.09.
+
+- If the screens land on top of each other, select them all and press **Shift + A**, or drag them into a row.
+- If Figma reports a missing font, choose **Inter**.
+
+---
+
 ## Contents
 
 | Ticket | Title | Status |
