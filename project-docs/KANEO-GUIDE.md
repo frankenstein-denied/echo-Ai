@@ -34,7 +34,8 @@ Every link below works now because `main` is pushed. The base address is:
 | [2.05](#205--append-only-hash-chain) | Append-only hash chain | Done |
 | [2.10](#210--pipeline-and-hash-chain-tests) | Pipeline and hash chain tests | Done |
 | [2.11](#211--policy-lexer) | Policy lexer | Done — your review pending |
-| [2.06 / 2.07](#206--207--prolog-facts-and-first-access-rules) | Prolog facts and first access rules | Done (2.07 has the same text as 2.06) |
+| [2.06](#206--storage-design-and-erd) | Storage design and ERD | Done — your BE review pending |
+| [2.07](#207--prolog-facts-and-first-access-rules) | Prolog facts and first access rules | Done |
 | [2.09](#209--high-fidelity-screens-style-guide-error-messages) | High-fidelity screens, style guide, error messages | Done — share with FE |
 | [2.12](#212--lexer-tests) | Lexer tests | Done |
 | [Not started](#tickets-not-started-yet) | 1.09, 2.08 | Waiting on you |
@@ -45,7 +46,7 @@ Every link below works now because `main` is pushed. The base address is:
 
 ```bash
 corepack pnpm install      # once; pnpm is not on your PATH, so always prefix with corepack
-corepack pnpm test         # every test, one command (1,315 tests; 140 are the engine's)
+corepack pnpm test         # every test, one command (1,321 tests; 146 are the engine's)
 corepack pnpm engine:demo  # TypeScript asks the Prolog rules about Maria
 ```
 
@@ -81,6 +82,13 @@ The handout requires six components, each in a different **paradigm**:
 | **Carmen** | His late wife (mentioned in entries only) |
 
 Ramon has **20 invented entries**, plus one Letter of Wishes "To my daughter" that opens on **2040-05-01**. File: `tests/fixtures/ramon-owner.json`.
+
+**Storage (must know):**
+- Data will be stored in **SQLite**, built into Node (`node:sqlite`): one local file, nothing to install.
+- **Originals** (`entry`) and **processed copies** (`processed_version`) are separate tables.
+- The database refuses to update or delete originals and chain links; the **hash chain** catches anyone who edits the file directly.
+- The **death trigger** is stored in `legacy_state`; once it fires, the policy is frozen in the database too.
+- It is a **design** so far: the engine still keeps entries in memory. Node calls its SQLite module experimental and prints a warning; say so if asked.
 
 **The access rules in one breath:**
 - Nothing is shown by default (**deny by default**).
@@ -503,9 +511,48 @@ Every field is `#private`. The vault hands out only fresh frozen copies, and it 
 
 ---
 
-## 2.06 / 2.07 — Prolog facts and first access rules
+## 2.06 — Storage design and ERD
 
-> In Kaneo, 2.07 has exactly the same text as 2.06. Both are covered here. If 2.07 should be something else, tell me.
+**What was done:**
+- **The decision** (`project-docs/12-storage-design.md`): store everything in **SQLite**, the database built into Node (`node:sqlite`). Plain files and Firestore were considered and rejected.
+- **The ERD:** `project-docs/12-erd.drawio` (draw.io), plus the same diagram inside the design document, which GitHub displays directly. It has **15 entities** in six groups:
+
+  | Group | Tables |
+  |---|---|
+  | People | `owner`, `person` |
+  | Policy | `policy`, `protocol`, `access_grant`, `release_rule`, `custody_rule` |
+  | Original entries | `entry`, `entry_tag`, `letter` |
+  | Processed copies | `processed_version`, `extracted_term` |
+  | Hash chain | `chain_link`, `chain_head` |
+  | Death trigger | `legacy_state` |
+
+- **The schema** `project-docs/12-storage-schema.sql`, with triggers that refuse changes to originals and the chain, and that freeze the policy after the death trigger.
+- **The check** `tests/engine/storage-schema.test.ts`: 6 tests that run the schema in SQLite.
+- **Design only:** the engine doesn't write to the database yet.
+
+| Criterion | Evidence | Status |
+|---|---|---|
+| ERD shows entities, attributes, keys and relationships | `12-erd.drawio` (PK, FK, UQ, crow's-foot lines); `12-storage-design.md` sections 2 and 3 | ✔ — ☐ open it once in draw.io and tidy the lines |
+| Original entry and processed version kept separate | `entry.original_text` vs `processed_version`; test "keeps the processed version apart from the original" | ✔ |
+| Can store the hash chain and the death trigger state | `chain_link`, `chain_head`, `legacy_state`; tests "refuses to change…", "stores the death trigger and freezes the policy…" | ✔ |
+| ERD consistent with the Class Diagram | `12-storage-design.md` section 5 maps every class to its table | ✔ |
+| Reviewed by Back End and linked in Kaneo | Section 7 table | ☐ **you** tick it and add the link |
+
+**Submit / link in Kaneo:**
+- `project-docs/12-storage-design.md`
+- `project-docs/12-erd.drawio`
+- `project-docs/12-storage-schema.sql`
+
+**Be ready to explain:**
+- **"Why SQLite?"** Real keys that match the ERD, the database itself can refuse edits, and there is nothing to install.
+- **"If the database blocks edits, why also hash-chain?"** The triggers stop mistakes inside the app. Someone editing the file directly can remove the triggers; the hash chain catches that.
+- **"What is `chain_head` for?"** It records the length and last hash, so removing the very last entry is detected.
+- **"Where is the policy in force?"** Before the trigger, the newest `policy.version`; after it, `legacy_state.frozen_policy_id`.
+- **"Why are mentions not a table?"** They are worked out from the original text when the Prolog facts are built, so they can't drift from what the owner wrote.
+
+---
+
+## 2.07 — Prolog facts and first access rules
 
 **What was done:**
 - **The rules** `prolog/access_rules.pl` now has a full **fact structure**:
@@ -616,6 +663,6 @@ Every field is `#private`. The vault hands out only fresh frozen copies, and it 
 - ☐ Read every AI-log row and remove "(pending review)" from the ones you've checked.
 - ☐ Review the code for 2.02 and 2.11 as "another member".
 - ☐ Tick "Received the designs" in `11-hifi/README.md` (2.09).
-- ☐ Check what ticket 2.07 is meant to be.
+- ☐ Tick the Back End review in `12-storage-design.md` section 7 (2.06).
 - ☐ Run `corepack pnpm test` and `corepack pnpm engine:demo` yourself.
 - ☐ Ask your instructor to confirm that a one-member group is acceptable (the handout asks for five).

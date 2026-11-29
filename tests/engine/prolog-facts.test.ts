@@ -1,4 +1,4 @@
-// Echo Legacy engine — turning entries and protocols into Prolog facts (ticket 2.06).
+// Echo Legacy engine — turning entries and protocols into Prolog facts (ticket 2.07).
 // Team: Peter Paul Poloan — Front End, Back End, Q/A, UI/UX Designer, Documentator (one-member group)
 import { describe, expect, it } from 'vitest'
 import { DiaryEntry, LetterOfWishes } from '@/engine/src/entries'
