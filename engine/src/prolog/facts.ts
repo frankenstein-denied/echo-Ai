@@ -1,5 +1,5 @@
 /*
- * Echo Legacy engine — turns entries and protocols into Prolog facts (ticket 2.06).
+ * Echo Legacy engine — turns entries and protocols into Prolog facts (ticket 2.07).
  * Team: Peter Paul Poloan — Front End, Back End, Q/A, UI/UX Designer, Documentator (one-member group)
  *
  * Fact structure (see prolog/access_rules.pl):

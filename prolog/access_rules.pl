@@ -1,4 +1,4 @@
-/*  Echo Legacy engine — access rules (tickets 1.04, 2.06).
+/*  Echo Legacy engine — access rules (tickets 1.04, 2.07).
     Team: Peter Paul Poloan — Front End, Back End, Q/A, UI/UX Designer, Documentator (one-member group)
 
     Decides what each registered person may see. The engine supplies the facts

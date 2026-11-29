@@ -1,4 +1,4 @@
-// Echo Legacy engine — the access test table run through the Prolog rules (ticket 2.06).
+// Echo Legacy engine — the access test table run through the Prolog rules (ticket 2.07).
 // Rows come from project-docs/05-access-test-table.csv; the fictional owner from tests/fixtures.
 // Team: Peter Paul Poloan — Front End, Back End, Q/A, UI/UX Designer, Documentator (one-member group)
 import { readFileSync } from 'node:fs'

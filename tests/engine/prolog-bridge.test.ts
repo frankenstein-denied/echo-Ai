@@ -1,4 +1,4 @@
-// Echo Legacy engine — Prolog access rules called from TypeScript (tickets 1.04, 2.06).
+// Echo Legacy engine — Prolog access rules called from TypeScript (tickets 1.04, 2.07).
 // Team: Peter Paul Poloan — Front End, Back End, Q/A, UI/UX Designer, Documentator (one-member group)
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
